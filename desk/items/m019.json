@@ -1,0 +1,40 @@
+{
+  "item_id": "m019",
+  "title": "Star Planisphere — Plate survey",
+  "brief": "Trace the star chains across the broken star planisphere. Record 5 closed circuits so the arrangement can be checked from more than one direction. Place exactly 41 shards in one island. Verify at least 45 joins, 5 independent loops and 610 mm of seam. Record survey edge s041:2. Leave other survey edges unrecorded. Match every vertex and at least 13 of 16 band samples.",
+  "acceptance": "Place exactly 41 shards in one island. Verify at least 45 joins, 5 independent loops and 610 mm of seam. Record survey edge s041:2. Leave other survey edges unrecorded. Match every vertex and at least 13 of 16 band samples. Use the specified tray, exact non-overlap and 10% seam-set distance. Follow docs/FORMAT.md.",
+  "points": 3,
+  "slot_path": "assemblies/m019.json",
+  "check_kind": "auto",
+  "depends_on": [],
+  "spec": {
+    "tier": "standard",
+    "board": "star-planisphere",
+    "min_shards": 41,
+    "max_shards": 41,
+    "min_cycles": 5,
+    "min_joins": 45,
+    "min_seam_mm": 610,
+    "max_components": 1,
+    "max_seam_err": 0,
+    "min_color_match": 13,
+    "survey": "s041:2",
+    "min_distance_pct": 10
+  },
+  "detail": {
+    "summary": "Trace the star chains across the broken star planisphere. Record 5 closed circuits so the arrangement can be checked from more than one direction.",
+    "tier": "standard",
+    "effort": {
+      "minutes": 30,
+      "model": "standard",
+      "why": "Propagate rigid frames across the tray and select a loop-rich group."
+    },
+    "preview": "thumbs/slot-m019.svg",
+    "needs": [
+      "Place exactly 41 shards in one island.",
+      "Verify at least 45 joins, 5 independent loops and 610 mm of seam.",
+      "Record survey edge s041:2. Leave other survey edges unrecorded.",
+      "Match every vertex and at least 13 of 16 band samples."
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "item_id": "m002",
+  "title": "Botanical Plate — Plate survey",
+  "brief": "Trace the pressed fern across the broken botanical plate. Record 4 closed circuits so the arrangement can be checked from more than one direction. Place exactly 28 shards in one island. Verify at least 31 joins, 4 independent loops and 490 mm of seam. Record survey edge s021:1. Leave other survey edges unrecorded. Match every vertex and at least 13 of 16 band samples.",
+  "acceptance": "Place exactly 28 shards in one island. Verify at least 31 joins, 4 independent loops and 490 mm of seam. Record survey edge s021:1. Leave other survey edges unrecorded. Match every vertex and at least 13 of 16 band samples. Use the specified tray, exact non-overlap and 10% seam-set distance. Follow docs/FORMAT.md.",
+  "points": 3,
+  "slot_path": "assemblies/m002.json",
+  "check_kind": "auto",
+  "depends_on": [],
+  "spec": {
+    "tier": "standard",
+    "board": "botanical-plate",
+    "min_shards": 28,
+    "max_shards": 28,
+    "min_cycles": 4,
+    "min_joins": 31,
+    "min_seam_mm": 490,
+    "max_components": 1,
+    "max_seam_err": 0,
+    "min_color_match": 13,
+    "survey": "s021:1",
+    "min_distance_pct": 10
+  },
+  "detail": {
+    "summary": "Trace the pressed fern across the broken botanical plate. Record 4 closed circuits so the arrangement can be checked from more than one direction.",
+    "tier": "standard",
+    "effort": {
+      "minutes": 30,
+      "model": "standard",
+      "why": "Propagate rigid frames across the tray and select a loop-rich group."
+    },
+    "preview": "thumbs/m002.svg",
+    "needs": [
+      "Place exactly 28 shards in one island.",
+      "Verify at least 31 joins, 4 independent loops and 490 mm of seam.",
+      "Record survey edge s021:1. Leave other survey edges unrecorded.",
+      "Match every vertex and at least 13 of 16 band samples."
+    ]
+  }
+}

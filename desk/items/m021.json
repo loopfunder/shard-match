@@ -1,0 +1,40 @@
+{
+  "item_id": "m021",
+  "title": "Textile Sampler — Plate survey",
+  "brief": "Trace the woven diamonds across the broken textile sampler. Record 7 closed circuits so the arrangement can be checked from more than one direction. Place exactly 58 shards in one island. Verify at least 64 joins, 7 independent loops and 675 mm of seam. Record survey edge s042:3. Leave other survey edges unrecorded. Match every vertex and at least 13 of 16 band samples.",
+  "acceptance": "Place exactly 58 shards in one island. Verify at least 64 joins, 7 independent loops and 675 mm of seam. Record survey edge s042:3. Leave other survey edges unrecorded. Match every vertex and at least 13 of 16 band samples. Use the specified tray, exact non-overlap and 10% seam-set distance. Follow docs/FORMAT.md.",
+  "points": 3,
+  "slot_path": "assemblies/m021.json",
+  "check_kind": "auto",
+  "depends_on": [],
+  "spec": {
+    "tier": "standard",
+    "board": "textile-sampler",
+    "min_shards": 58,
+    "max_shards": 58,
+    "min_cycles": 7,
+    "min_joins": 64,
+    "min_seam_mm": 675,
+    "max_components": 1,
+    "max_seam_err": 0,
+    "min_color_match": 13,
+    "survey": "s042:3",
+    "min_distance_pct": 10
+  },
+  "detail": {
+    "summary": "Trace the woven diamonds across the broken textile sampler. Record 7 closed circuits so the arrangement can be checked from more than one direction.",
+    "tier": "standard",
+    "effort": {
+      "minutes": 30,
+      "model": "standard",
+      "why": "Propagate rigid frames across the tray and select a loop-rich group."
+    },
+    "preview": "thumbs/slot-m021.svg",
+    "needs": [
+      "Place exactly 58 shards in one island.",
+      "Verify at least 64 joins, 7 independent loops and 675 mm of seam.",
+      "Record survey edge s042:3. Leave other survey edges unrecorded.",
+      "Match every vertex and at least 13 of 16 band samples."
+    ]
+  }
+}

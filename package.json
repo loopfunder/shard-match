@@ -1,0 +1,16 @@
+{
+  "name": "shard-match",
+  "private": true,
+  "type": "module",
+  "description": "An interactive archive of fractured illustrated plates.",
+  "license": "Apache-2.0 AND CC-BY-4.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test 'test/*.test.mjs' 'tools/desk-check/test/*.test.mjs'",
+    "check": "node tools/desk-check/local.mjs",
+    "registry": "node tools/registry/build-assemblies-index.mjs --local",
+    "serve": "python3 -m http.server 8080"
+  }
+}

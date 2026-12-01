@@ -1,0 +1,40 @@
+{
+  "item_id": "m015",
+  "title": "Ceramic Tile — Plate survey",
+  "brief": "Trace the cobalt rosettes across the broken ceramic tile. Record 3 closed circuits so the arrangement can be checked from more than one direction. Place exactly 21 shards in one island. Verify at least 23 joins, 3 independent loops and 437 mm of seam. Record survey edge s032:2. Leave other survey edges unrecorded. Match every vertex and at least 13 of 16 band samples.",
+  "acceptance": "Place exactly 21 shards in one island. Verify at least 23 joins, 3 independent loops and 437 mm of seam. Record survey edge s032:2. Leave other survey edges unrecorded. Match every vertex and at least 13 of 16 band samples. Use the specified tray, exact non-overlap and 10% seam-set distance. Follow docs/FORMAT.md.",
+  "points": 3,
+  "slot_path": "assemblies/m015.json",
+  "check_kind": "auto",
+  "depends_on": [],
+  "spec": {
+    "tier": "standard",
+    "board": "ceramic-tile",
+    "min_shards": 21,
+    "max_shards": 21,
+    "min_cycles": 3,
+    "min_joins": 23,
+    "min_seam_mm": 437,
+    "max_components": 1,
+    "max_seam_err": 0,
+    "min_color_match": 13,
+    "survey": "s032:2",
+    "min_distance_pct": 10
+  },
+  "detail": {
+    "summary": "Trace the cobalt rosettes across the broken ceramic tile. Record 3 closed circuits so the arrangement can be checked from more than one direction.",
+    "tier": "standard",
+    "effort": {
+      "minutes": 30,
+      "model": "standard",
+      "why": "Propagate rigid frames across the tray and select a loop-rich group."
+    },
+    "preview": "thumbs/slot-m015.svg",
+    "needs": [
+      "Place exactly 21 shards in one island.",
+      "Verify at least 23 joins, 3 independent loops and 437 mm of seam.",
+      "Record survey edge s032:2. Leave other survey edges unrecorded.",
+      "Match every vertex and at least 13 of 16 band samples."
+    ]
+  }
+}

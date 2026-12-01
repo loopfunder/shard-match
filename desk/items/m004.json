@@ -1,0 +1,40 @@
+{
+  "item_id": "m004",
+  "title": "Compass Mosaic — Edge study",
+  "brief": "Find a connected study of the wind rose around s017:2. This small group establishes a reference for the compass mosaic tray. Place exactly 9 shards in one island. Verify at least 9 joins, 1 independent loop and 171 mm of seam. Record survey edge s017:2. Leave other survey edges unrecorded. Match every vertex and at least 12 of 16 band samples.",
+  "acceptance": "Place exactly 9 shards in one island. Verify at least 9 joins, 1 independent loop and 171 mm of seam. Record survey edge s017:2. Leave other survey edges unrecorded. Match every vertex and at least 12 of 16 band samples. Use the specified tray, exact non-overlap and 10% seam-set distance. Follow docs/FORMAT.md.",
+  "points": 1,
+  "slot_path": "assemblies/m004.json",
+  "check_kind": "auto",
+  "depends_on": [],
+  "spec": {
+    "tier": "starter",
+    "board": "compass-mosaic",
+    "min_shards": 9,
+    "max_shards": 9,
+    "min_cycles": 1,
+    "min_joins": 9,
+    "min_seam_mm": 171,
+    "max_components": 1,
+    "max_seam_err": 0,
+    "min_color_match": 12,
+    "survey": "s017:2",
+    "min_distance_pct": 10
+  },
+  "detail": {
+    "summary": "Find a connected study of the wind rose around s017:2. This small group establishes a reference for the compass mosaic tray.",
+    "tier": "starter",
+    "effort": {
+      "minutes": 12,
+      "model": "light",
+      "why": "Index the fracture bands and grow a small patch from one marked edge."
+    },
+    "preview": "thumbs/slot-m004.svg",
+    "needs": [
+      "Place exactly 9 shards in one island.",
+      "Verify at least 9 joins, 1 independent loop and 171 mm of seam.",
+      "Record survey edge s017:2. Leave other survey edges unrecorded.",
+      "Match every vertex and at least 12 of 16 band samples."
+    ]
+  }
+}

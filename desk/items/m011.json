@@ -1,0 +1,40 @@
+{
+  "item_id": "m011",
+  "title": "Textile Sampler — Edge study",
+  "brief": "Find a connected study of the woven diamonds around s018:3. This small group establishes a reference for the textile sampler tray. Place exactly 32 shards in one island. Verify at least 33 joins, 2 independent loops and 348 mm of seam. Record survey edge s018:3. Leave other survey edges unrecorded. Match every vertex and at least 12 of 16 band samples.",
+  "acceptance": "Place exactly 32 shards in one island. Verify at least 33 joins, 2 independent loops and 348 mm of seam. Record survey edge s018:3. Leave other survey edges unrecorded. Match every vertex and at least 12 of 16 band samples. Use the specified tray, exact non-overlap and 10% seam-set distance. Follow docs/FORMAT.md.",
+  "points": 1,
+  "slot_path": "assemblies/m011.json",
+  "check_kind": "auto",
+  "depends_on": [],
+  "spec": {
+    "tier": "starter",
+    "board": "textile-sampler",
+    "min_shards": 32,
+    "max_shards": 32,
+    "min_cycles": 2,
+    "min_joins": 33,
+    "min_seam_mm": 348,
+    "max_components": 1,
+    "max_seam_err": 0,
+    "min_color_match": 12,
+    "survey": "s018:3",
+    "min_distance_pct": 10
+  },
+  "detail": {
+    "summary": "Find a connected study of the woven diamonds around s018:3. This small group establishes a reference for the textile sampler tray.",
+    "tier": "starter",
+    "effort": {
+      "minutes": 12,
+      "model": "light",
+      "why": "Index the fracture bands and grow a small patch from one marked edge."
+    },
+    "preview": "thumbs/slot-m011.svg",
+    "needs": [
+      "Place exactly 32 shards in one island.",
+      "Verify at least 33 joins, 2 independent loops and 348 mm of seam.",
+      "Record survey edge s018:3. Leave other survey edges unrecorded.",
+      "Match every vertex and at least 12 of 16 band samples."
+    ]
+  }
+}

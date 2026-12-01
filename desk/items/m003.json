@@ -1,0 +1,40 @@
+{
+  "item_id": "m003",
+  "title": "Harbor Chart — Plate survey",
+  "brief": "Trace the breakwaters across the broken harbor chart. Record 4 closed circuits so the arrangement can be checked from more than one direction. Place exactly 35 shards in one island. Verify at least 38 joins, 4 independent loops and 515 mm of seam. Record survey edge s051:3. Leave other survey edges unrecorded. Match every vertex and at least 13 of 16 band samples.",
+  "acceptance": "Place exactly 35 shards in one island. Verify at least 38 joins, 4 independent loops and 515 mm of seam. Record survey edge s051:3. Leave other survey edges unrecorded. Match every vertex and at least 13 of 16 band samples. Use the specified tray, exact non-overlap and 10% seam-set distance. Follow docs/FORMAT.md.",
+  "points": 3,
+  "slot_path": "assemblies/m003.json",
+  "check_kind": "auto",
+  "depends_on": [],
+  "spec": {
+    "tier": "standard",
+    "board": "harbor-chart",
+    "min_shards": 35,
+    "max_shards": 35,
+    "min_cycles": 4,
+    "min_joins": 38,
+    "min_seam_mm": 515,
+    "max_components": 1,
+    "max_seam_err": 0,
+    "min_color_match": 13,
+    "survey": "s051:3",
+    "min_distance_pct": 10
+  },
+  "detail": {
+    "summary": "Trace the breakwaters across the broken harbor chart. Record 4 closed circuits so the arrangement can be checked from more than one direction.",
+    "tier": "standard",
+    "effort": {
+      "minutes": 30,
+      "model": "standard",
+      "why": "Propagate rigid frames across the tray and select a loop-rich group."
+    },
+    "preview": "thumbs/m003.svg",
+    "needs": [
+      "Place exactly 35 shards in one island.",
+      "Verify at least 38 joins, 4 independent loops and 515 mm of seam.",
+      "Record survey edge s051:3. Leave other survey edges unrecorded.",
+      "Match every vertex and at least 13 of 16 band samples."
+    ]
+  }
+}

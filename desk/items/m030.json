@@ -1,0 +1,40 @@
+{
+  "item_id": "m030",
+  "title": "Architectural Plan — Full restoration",
+  "brief": "Recover all 66 surviving fragments of the arcaded court. The completed survey preserves the 10 losses in the original plate. Place exactly 66 shards in one island. Verify at least 79 joins, 14 independent loops and 938 mm of seam. Record survey edge s058:3. Leave other survey edges unrecorded. Match every vertex and at least 14 of 16 band samples.",
+  "acceptance": "Place exactly 66 shards in one island. Verify at least 79 joins, 14 independent loops and 938 mm of seam. Record survey edge s058:3. Leave other survey edges unrecorded. Match every vertex and at least 14 of 16 band samples. Use the specified tray, exact non-overlap and 10% seam-set distance. Follow docs/FORMAT.md.",
+  "points": 6,
+  "slot_path": "assemblies/m030.json",
+  "check_kind": "auto",
+  "depends_on": [],
+  "spec": {
+    "tier": "showcase",
+    "board": "architectural-plan",
+    "min_shards": 66,
+    "max_shards": 66,
+    "min_cycles": 14,
+    "min_joins": 79,
+    "min_seam_mm": 938,
+    "max_components": 1,
+    "max_seam_err": 0,
+    "min_color_match": 14,
+    "survey": "s058:3",
+    "min_distance_pct": 10
+  },
+  "detail": {
+    "summary": "Recover all 66 surviving fragments of the arcaded court. The completed survey preserves the 10 losses in the original plate.",
+    "tier": "showcase",
+    "effort": {
+      "minutes": 55,
+      "model": "heavy",
+      "why": "Resolve the entire component, check each closure and audit the foreign material."
+    },
+    "preview": "thumbs/slot-m030.svg",
+    "needs": [
+      "Place exactly 66 shards in one island.",
+      "Verify at least 79 joins, 14 independent loops and 938 mm of seam.",
+      "Record survey edge s058:3. Leave other survey edges unrecorded.",
+      "Match every vertex and at least 14 of 16 band samples."
+    ]
+  }
+}

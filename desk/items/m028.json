@@ -1,0 +1,40 @@
+{
+  "item_id": "m028",
+  "title": "Harbor Chart — Full restoration",
+  "brief": "Recover all 45 surviving fragments of the breakwaters. The completed survey preserves the 7 losses in the original plate. Place exactly 45 shards in one island. Verify at least 53 joins, 9 independent loops and 719 mm of seam. Record survey edge s010:3. Leave other survey edges unrecorded. Match every vertex and at least 14 of 16 band samples.",
+  "acceptance": "Place exactly 45 shards in one island. Verify at least 53 joins, 9 independent loops and 719 mm of seam. Record survey edge s010:3. Leave other survey edges unrecorded. Match every vertex and at least 14 of 16 band samples. Use the specified tray, exact non-overlap and 10% seam-set distance. Follow docs/FORMAT.md.",
+  "points": 6,
+  "slot_path": "assemblies/m028.json",
+  "check_kind": "auto",
+  "depends_on": [],
+  "spec": {
+    "tier": "showcase",
+    "board": "harbor-chart",
+    "min_shards": 45,
+    "max_shards": 45,
+    "min_cycles": 9,
+    "min_joins": 53,
+    "min_seam_mm": 719,
+    "max_components": 1,
+    "max_seam_err": 0,
+    "min_color_match": 14,
+    "survey": "s010:3",
+    "min_distance_pct": 10
+  },
+  "detail": {
+    "summary": "Recover all 45 surviving fragments of the breakwaters. The completed survey preserves the 7 losses in the original plate.",
+    "tier": "showcase",
+    "effort": {
+      "minutes": 55,
+      "model": "heavy",
+      "why": "Resolve the entire component, check each closure and audit the foreign material."
+    },
+    "preview": "thumbs/slot-m028.svg",
+    "needs": [
+      "Place exactly 45 shards in one island.",
+      "Verify at least 53 joins, 9 independent loops and 719 mm of seam.",
+      "Record survey edge s010:3. Leave other survey edges unrecorded.",
+      "Match every vertex and at least 14 of 16 band samples."
+    ]
+  }
+}

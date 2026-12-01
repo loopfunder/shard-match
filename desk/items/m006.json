@@ -1,0 +1,40 @@
+{
+  "item_id": "m006",
+  "title": "Botanical Plate — Edge study",
+  "brief": "Find a connected study of the pressed fern around s029:2. This small group establishes a reference for the botanical plate tray. Place exactly 14 shards in one island. Verify at least 14 joins, 1 independent loop and 221 mm of seam. Record survey edge s029:2. Leave other survey edges unrecorded. Match every vertex and at least 12 of 16 band samples.",
+  "acceptance": "Place exactly 14 shards in one island. Verify at least 14 joins, 1 independent loop and 221 mm of seam. Record survey edge s029:2. Leave other survey edges unrecorded. Match every vertex and at least 12 of 16 band samples. Use the specified tray, exact non-overlap and 10% seam-set distance. Follow docs/FORMAT.md.",
+  "points": 1,
+  "slot_path": "assemblies/m006.json",
+  "check_kind": "auto",
+  "depends_on": [],
+  "spec": {
+    "tier": "starter",
+    "board": "botanical-plate",
+    "min_shards": 14,
+    "max_shards": 14,
+    "min_cycles": 1,
+    "min_joins": 14,
+    "min_seam_mm": 221,
+    "max_components": 1,
+    "max_seam_err": 0,
+    "min_color_match": 12,
+    "survey": "s029:2",
+    "min_distance_pct": 10
+  },
+  "detail": {
+    "summary": "Find a connected study of the pressed fern around s029:2. This small group establishes a reference for the botanical plate tray.",
+    "tier": "starter",
+    "effort": {
+      "minutes": 12,
+      "model": "light",
+      "why": "Index the fracture bands and grow a small patch from one marked edge."
+    },
+    "preview": "thumbs/slot-m006.svg",
+    "needs": [
+      "Place exactly 14 shards in one island.",
+      "Verify at least 14 joins, 1 independent loop and 221 mm of seam.",
+      "Record survey edge s029:2. Leave other survey edges unrecorded.",
+      "Match every vertex and at least 12 of 16 band samples."
+    ]
+  }
+}

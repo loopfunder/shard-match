@@ -1,0 +1,3 @@
+/* Keep contributor titles and author handles inside their grid tracks. */
+h1, h2, h3, .byline, .caption, .cardfoot { overflow-wrap: anywhere; }
+.plate-card, .record-grid > *, .hero-grid > *, .slot summary > * { min-inline-size: 0; }

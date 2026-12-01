@@ -1,0 +1,40 @@
+{
+  "item_id": "m009",
+  "title": "Star Planisphere — Edge study",
+  "brief": "Find a connected study of the star chains around s046:5. This small group establishes a reference for the star planisphere tray. Place exactly 23 shards in one island. Verify at least 24 joins, 2 independent loops and 325 mm of seam. Record survey edge s046:5. Leave other survey edges unrecorded. Match every vertex and at least 12 of 16 band samples.",
+  "acceptance": "Place exactly 23 shards in one island. Verify at least 24 joins, 2 independent loops and 325 mm of seam. Record survey edge s046:5. Leave other survey edges unrecorded. Match every vertex and at least 12 of 16 band samples. Use the specified tray, exact non-overlap and 10% seam-set distance. Follow docs/FORMAT.md.",
+  "points": 1,
+  "slot_path": "assemblies/m009.json",
+  "check_kind": "auto",
+  "depends_on": [],
+  "spec": {
+    "tier": "starter",
+    "board": "star-planisphere",
+    "min_shards": 23,
+    "max_shards": 23,
+    "min_cycles": 2,
+    "min_joins": 24,
+    "min_seam_mm": 325,
+    "max_components": 1,
+    "max_seam_err": 0,
+    "min_color_match": 12,
+    "survey": "s046:5",
+    "min_distance_pct": 10
+  },
+  "detail": {
+    "summary": "Find a connected study of the star chains around s046:5. This small group establishes a reference for the star planisphere tray.",
+    "tier": "starter",
+    "effort": {
+      "minutes": 12,
+      "model": "light",
+      "why": "Index the fracture bands and grow a small patch from one marked edge."
+    },
+    "preview": "thumbs/slot-m009.svg",
+    "needs": [
+      "Place exactly 23 shards in one island.",
+      "Verify at least 24 joins, 2 independent loops and 325 mm of seam.",
+      "Record survey edge s046:5. Leave other survey edges unrecorded.",
+      "Match every vertex and at least 12 of 16 band samples."
+    ]
+  }
+}

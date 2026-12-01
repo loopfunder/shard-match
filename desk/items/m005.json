@@ -1,0 +1,40 @@
+{
+  "item_id": "m005",
+  "title": "Ceramic Tile — Edge study",
+  "brief": "Find a connected study of the cobalt rosettes around s024:3. This small group establishes a reference for the ceramic tile tray. Place exactly 12 shards in one island. Verify at least 12 joins, 1 independent loop and 228 mm of seam. Record survey edge s024:3. Leave other survey edges unrecorded. Match every vertex and at least 12 of 16 band samples.",
+  "acceptance": "Place exactly 12 shards in one island. Verify at least 12 joins, 1 independent loop and 228 mm of seam. Record survey edge s024:3. Leave other survey edges unrecorded. Match every vertex and at least 12 of 16 band samples. Use the specified tray, exact non-overlap and 10% seam-set distance. Follow docs/FORMAT.md.",
+  "points": 1,
+  "slot_path": "assemblies/m005.json",
+  "check_kind": "auto",
+  "depends_on": [],
+  "spec": {
+    "tier": "starter",
+    "board": "ceramic-tile",
+    "min_shards": 12,
+    "max_shards": 12,
+    "min_cycles": 1,
+    "min_joins": 12,
+    "min_seam_mm": 228,
+    "max_components": 1,
+    "max_seam_err": 0,
+    "min_color_match": 12,
+    "survey": "s024:3",
+    "min_distance_pct": 10
+  },
+  "detail": {
+    "summary": "Find a connected study of the cobalt rosettes around s024:3. This small group establishes a reference for the ceramic tile tray.",
+    "tier": "starter",
+    "effort": {
+      "minutes": 12,
+      "model": "light",
+      "why": "Index the fracture bands and grow a small patch from one marked edge."
+    },
+    "preview": "thumbs/slot-m005.svg",
+    "needs": [
+      "Place exactly 12 shards in one island.",
+      "Verify at least 12 joins, 1 independent loop and 228 mm of seam.",
+      "Record survey edge s024:3. Leave other survey edges unrecorded.",
+      "Match every vertex and at least 12 of 16 band samples."
+    ]
+  }
+}

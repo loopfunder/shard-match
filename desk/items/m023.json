@@ -1,0 +1,40 @@
+{
+  "item_id": "m023",
+  "title": "Grand Cartouche — Plate survey",
+  "brief": "Trace the oval scrollwork across the broken grand cartouche. Record 10 closed circuits so the arrangement can be checked from more than one direction. Place exactly 90 shards in one island. Verify at least 99 joins, 10 independent loops and 855 mm of seam. Record survey edge s025:4. Leave other survey edges unrecorded. Match every vertex and at least 13 of 16 band samples.",
+  "acceptance": "Place exactly 90 shards in one island. Verify at least 99 joins, 10 independent loops and 855 mm of seam. Record survey edge s025:4. Leave other survey edges unrecorded. Match every vertex and at least 13 of 16 band samples. Use the specified tray, exact non-overlap and 10% seam-set distance. Follow docs/FORMAT.md.",
+  "points": 3,
+  "slot_path": "assemblies/m023.json",
+  "check_kind": "auto",
+  "depends_on": [],
+  "spec": {
+    "tier": "standard",
+    "board": "grand-cartouche",
+    "min_shards": 90,
+    "max_shards": 90,
+    "min_cycles": 10,
+    "min_joins": 99,
+    "min_seam_mm": 855,
+    "max_components": 1,
+    "max_seam_err": 0,
+    "min_color_match": 13,
+    "survey": "s025:4",
+    "min_distance_pct": 10
+  },
+  "detail": {
+    "summary": "Trace the oval scrollwork across the broken grand cartouche. Record 10 closed circuits so the arrangement can be checked from more than one direction.",
+    "tier": "standard",
+    "effort": {
+      "minutes": 30,
+      "model": "standard",
+      "why": "Propagate rigid frames across the tray and select a loop-rich group."
+    },
+    "preview": "thumbs/slot-m023.svg",
+    "needs": [
+      "Place exactly 90 shards in one island.",
+      "Verify at least 99 joins, 10 independent loops and 855 mm of seam.",
+      "Record survey edge s025:4. Leave other survey edges unrecorded.",
+      "Match every vertex and at least 13 of 16 band samples."
+    ]
+  }
+}

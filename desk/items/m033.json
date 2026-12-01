@@ -1,0 +1,40 @@
+{
+  "item_id": "m033",
+  "title": "Grand Cartouche — Full restoration",
+  "brief": "Recover all 123 surviving fragments of the oval scrollwork. The completed survey preserves the 17 losses in the original plate. Place exactly 123 shards in one island. Verify at least 147 joins, 25 independent loops and 1269 mm of seam. Record survey edge s139:3. Leave other survey edges unrecorded. Match every vertex and at least 14 of 16 band samples.",
+  "acceptance": "Place exactly 123 shards in one island. Verify at least 147 joins, 25 independent loops and 1269 mm of seam. Record survey edge s139:3. Leave other survey edges unrecorded. Match every vertex and at least 14 of 16 band samples. Use the specified tray, exact non-overlap and 10% seam-set distance. Follow docs/FORMAT.md.",
+  "points": 6,
+  "slot_path": "assemblies/m033.json",
+  "check_kind": "auto",
+  "depends_on": [],
+  "spec": {
+    "tier": "showcase",
+    "board": "grand-cartouche",
+    "min_shards": 123,
+    "max_shards": 123,
+    "min_cycles": 25,
+    "min_joins": 147,
+    "min_seam_mm": 1269,
+    "max_components": 1,
+    "max_seam_err": 0,
+    "min_color_match": 14,
+    "survey": "s139:3",
+    "min_distance_pct": 10
+  },
+  "detail": {
+    "summary": "Recover all 123 surviving fragments of the oval scrollwork. The completed survey preserves the 17 losses in the original plate.",
+    "tier": "showcase",
+    "effort": {
+      "minutes": 55,
+      "model": "heavy",
+      "why": "Resolve the entire component, check each closure and audit the foreign material."
+    },
+    "preview": "thumbs/slot-m033.svg",
+    "needs": [
+      "Place exactly 123 shards in one island.",
+      "Verify at least 147 joins, 25 independent loops and 1269 mm of seam.",
+      "Record survey edge s139:3. Leave other survey edges unrecorded.",
+      "Match every vertex and at least 14 of 16 band samples."
+    ]
+  }
+}

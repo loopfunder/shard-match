@@ -1,0 +1,40 @@
+{
+  "item_id": "m013",
+  "title": "Grand Cartouche — Edge study",
+  "brief": "Find a connected study of the oval scrollwork around s030:2. This small group establishes a reference for the grand cartouche tray. Place exactly 50 shards in one island. Verify at least 52 joins, 3 independent loops and 449 mm of seam. Record survey edge s030:2. Leave other survey edges unrecorded. Match every vertex and at least 12 of 16 band samples.",
+  "acceptance": "Place exactly 50 shards in one island. Verify at least 52 joins, 3 independent loops and 449 mm of seam. Record survey edge s030:2. Leave other survey edges unrecorded. Match every vertex and at least 12 of 16 band samples. Use the specified tray, exact non-overlap and 10% seam-set distance. Follow docs/FORMAT.md.",
+  "points": 1,
+  "slot_path": "assemblies/m013.json",
+  "check_kind": "auto",
+  "depends_on": [],
+  "spec": {
+    "tier": "starter",
+    "board": "grand-cartouche",
+    "min_shards": 50,
+    "max_shards": 50,
+    "min_cycles": 3,
+    "min_joins": 52,
+    "min_seam_mm": 449,
+    "max_components": 1,
+    "max_seam_err": 0,
+    "min_color_match": 12,
+    "survey": "s030:2",
+    "min_distance_pct": 10
+  },
+  "detail": {
+    "summary": "Find a connected study of the oval scrollwork around s030:2. This small group establishes a reference for the grand cartouche tray.",
+    "tier": "starter",
+    "effort": {
+      "minutes": 12,
+      "model": "light",
+      "why": "Index the fracture bands and grow a small patch from one marked edge."
+    },
+    "preview": "thumbs/slot-m013.svg",
+    "needs": [
+      "Place exactly 50 shards in one island.",
+      "Verify at least 52 joins, 3 independent loops and 449 mm of seam.",
+      "Record survey edge s030:2. Leave other survey edges unrecorded.",
+      "Match every vertex and at least 12 of 16 band samples."
+    ]
+  }
+}

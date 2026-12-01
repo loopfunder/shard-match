@@ -1,0 +1,40 @@
+{
+  "item_id": "m022",
+  "title": "Fresco Medallion — Plate survey",
+  "brief": "Trace the painted petals across the broken fresco medallion. Record 8 closed circuits so the arrangement can be checked from more than one direction. Place exactly 71 shards in one island. Verify at least 78 joins, 8 independent loops and 823 mm of seam. Record survey edge s050:3. Leave other survey edges unrecorded. Match every vertex and at least 13 of 16 band samples.",
+  "acceptance": "Place exactly 71 shards in one island. Verify at least 78 joins, 8 independent loops and 823 mm of seam. Record survey edge s050:3. Leave other survey edges unrecorded. Match every vertex and at least 13 of 16 band samples. Use the specified tray, exact non-overlap and 10% seam-set distance. Follow docs/FORMAT.md.",
+  "points": 3,
+  "slot_path": "assemblies/m022.json",
+  "check_kind": "auto",
+  "depends_on": [],
+  "spec": {
+    "tier": "standard",
+    "board": "fresco-medallion",
+    "min_shards": 71,
+    "max_shards": 71,
+    "min_cycles": 8,
+    "min_joins": 78,
+    "min_seam_mm": 823,
+    "max_components": 1,
+    "max_seam_err": 0,
+    "min_color_match": 13,
+    "survey": "s050:3",
+    "min_distance_pct": 10
+  },
+  "detail": {
+    "summary": "Trace the painted petals across the broken fresco medallion. Record 8 closed circuits so the arrangement can be checked from more than one direction.",
+    "tier": "standard",
+    "effort": {
+      "minutes": 30,
+      "model": "standard",
+      "why": "Propagate rigid frames across the tray and select a loop-rich group."
+    },
+    "preview": "thumbs/slot-m022.svg",
+    "needs": [
+      "Place exactly 71 shards in one island.",
+      "Verify at least 78 joins, 8 independent loops and 823 mm of seam.",
+      "Record survey edge s050:3. Leave other survey edges unrecorded.",
+      "Match every vertex and at least 13 of 16 band samples."
+    ]
+  }
+}

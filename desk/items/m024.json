@@ -1,0 +1,40 @@
+{
+  "item_id": "m024",
+  "title": "Compass Mosaic — Full restoration",
+  "brief": "Recover all 21 surviving fragments of the wind rose. The completed survey preserves the 3 losses in the original plate. Place exactly 21 shards in one island. Verify at least 25 joins, 5 independent loops and 475 mm of seam. Record survey edge s003:5. Leave other survey edges unrecorded. Match every vertex and at least 14 of 16 band samples.",
+  "acceptance": "Place exactly 21 shards in one island. Verify at least 25 joins, 5 independent loops and 475 mm of seam. Record survey edge s003:5. Leave other survey edges unrecorded. Match every vertex and at least 14 of 16 band samples. Use the specified tray, exact non-overlap and 10% seam-set distance. Follow docs/FORMAT.md.",
+  "points": 6,
+  "slot_path": "assemblies/m024.json",
+  "check_kind": "auto",
+  "depends_on": [],
+  "spec": {
+    "tier": "showcase",
+    "board": "compass-mosaic",
+    "min_shards": 21,
+    "max_shards": 21,
+    "min_cycles": 5,
+    "min_joins": 25,
+    "min_seam_mm": 475,
+    "max_components": 1,
+    "max_seam_err": 0,
+    "min_color_match": 14,
+    "survey": "s003:5",
+    "min_distance_pct": 10
+  },
+  "detail": {
+    "summary": "Recover all 21 surviving fragments of the wind rose. The completed survey preserves the 3 losses in the original plate.",
+    "tier": "showcase",
+    "effort": {
+      "minutes": 55,
+      "model": "heavy",
+      "why": "Resolve the entire component, check each closure and audit the foreign material."
+    },
+    "preview": "thumbs/slot-m024.svg",
+    "needs": [
+      "Place exactly 21 shards in one island.",
+      "Verify at least 25 joins, 5 independent loops and 475 mm of seam.",
+      "Record survey edge s003:5. Leave other survey edges unrecorded.",
+      "Match every vertex and at least 14 of 16 band samples."
+    ]
+  }
+}

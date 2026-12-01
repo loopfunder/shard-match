@@ -1,0 +1,40 @@
+{
+  "item_id": "m027",
+  "title": "Sundial Stone — Full restoration",
+  "brief": "Recover all 42 surviving fragments of the hour arcs. The completed survey preserves the 6 losses in the original plate. Place exactly 42 shards in one island. Verify at least 50 joins, 9 independent loops and 791 mm of seam. Record survey edge s046:2. Leave other survey edges unrecorded. Match every vertex and at least 14 of 16 band samples.",
+  "acceptance": "Place exactly 42 shards in one island. Verify at least 50 joins, 9 independent loops and 791 mm of seam. Record survey edge s046:2. Leave other survey edges unrecorded. Match every vertex and at least 14 of 16 band samples. Use the specified tray, exact non-overlap and 10% seam-set distance. Follow docs/FORMAT.md.",
+  "points": 6,
+  "slot_path": "assemblies/m027.json",
+  "check_kind": "auto",
+  "depends_on": [],
+  "spec": {
+    "tier": "showcase",
+    "board": "sundial-stone",
+    "min_shards": 42,
+    "max_shards": 42,
+    "min_cycles": 9,
+    "min_joins": 50,
+    "min_seam_mm": 791,
+    "max_components": 1,
+    "max_seam_err": 0,
+    "min_color_match": 14,
+    "survey": "s046:2",
+    "min_distance_pct": 10
+  },
+  "detail": {
+    "summary": "Recover all 42 surviving fragments of the hour arcs. The completed survey preserves the 6 losses in the original plate.",
+    "tier": "showcase",
+    "effort": {
+      "minutes": 55,
+      "model": "heavy",
+      "why": "Resolve the entire component, check each closure and audit the foreign material."
+    },
+    "preview": "thumbs/slot-m027.svg",
+    "needs": [
+      "Place exactly 42 shards in one island.",
+      "Verify at least 50 joins, 9 independent loops and 791 mm of seam.",
+      "Record survey edge s046:2. Leave other survey edges unrecorded.",
+      "Match every vertex and at least 14 of 16 band samples."
+    ]
+  }
+}

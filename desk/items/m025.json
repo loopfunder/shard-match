@@ -1,0 +1,40 @@
+{
+  "item_id": "m025",
+  "title": "Ceramic Tile — Full restoration",
+  "brief": "Recover all 28 surviving fragments of the cobalt rosettes. The completed survey preserves the 4 losses in the original plate. Place exactly 28 shards in one island. Verify at least 33 joins, 6 independent loops and 627 mm of seam. Record survey edge s011:5. Leave other survey edges unrecorded. Match every vertex and at least 14 of 16 band samples.",
+  "acceptance": "Place exactly 28 shards in one island. Verify at least 33 joins, 6 independent loops and 627 mm of seam. Record survey edge s011:5. Leave other survey edges unrecorded. Match every vertex and at least 14 of 16 band samples. Use the specified tray, exact non-overlap and 10% seam-set distance. Follow docs/FORMAT.md.",
+  "points": 6,
+  "slot_path": "assemblies/m025.json",
+  "check_kind": "auto",
+  "depends_on": [],
+  "spec": {
+    "tier": "showcase",
+    "board": "ceramic-tile",
+    "min_shards": 28,
+    "max_shards": 28,
+    "min_cycles": 6,
+    "min_joins": 33,
+    "min_seam_mm": 627,
+    "max_components": 1,
+    "max_seam_err": 0,
+    "min_color_match": 14,
+    "survey": "s011:5",
+    "min_distance_pct": 10
+  },
+  "detail": {
+    "summary": "Recover all 28 surviving fragments of the cobalt rosettes. The completed survey preserves the 4 losses in the original plate.",
+    "tier": "showcase",
+    "effort": {
+      "minutes": 55,
+      "model": "heavy",
+      "why": "Resolve the entire component, check each closure and audit the foreign material."
+    },
+    "preview": "thumbs/slot-m025.svg",
+    "needs": [
+      "Place exactly 28 shards in one island.",
+      "Verify at least 33 joins, 6 independent loops and 627 mm of seam.",
+      "Record survey edge s011:5. Leave other survey edges unrecorded.",
+      "Match every vertex and at least 14 of 16 band samples."
+    ]
+  }
+}

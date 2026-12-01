@@ -1,0 +1,11 @@
+{
+  "slug": "shard-match",
+  "title": "Shard Match",
+  "summary": "Reassemble fractured 2D geometric reliefs, ceramic mosaics and vintage map plates from irregular polygon shards mixed with missing pieces and decoys. Every accepted placement is checked for exact non-overlap and complementary fracture seams.",
+  "item_one": "plate slot",
+  "item_many": "plate slots",
+  "built_one": "reassembly",
+  "built_many": "reassemblies",
+  "whole_name": "gallery",
+  "site_label": "Inspect the plates"
+}

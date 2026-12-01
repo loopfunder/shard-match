@@ -1,0 +1,40 @@
+{
+  "item_id": "m017",
+  "title": "Sundial Stone — Plate survey",
+  "brief": "Trace the hour arcs across the broken sundial stone. Record 4 closed circuits so the arrangement can be checked from more than one direction. Place exactly 31 shards in one island. Verify at least 34 joins, 4 independent loops and 538 mm of seam. Record survey edge s008:3. Leave other survey edges unrecorded. Match every vertex and at least 13 of 16 band samples.",
+  "acceptance": "Place exactly 31 shards in one island. Verify at least 34 joins, 4 independent loops and 538 mm of seam. Record survey edge s008:3. Leave other survey edges unrecorded. Match every vertex and at least 13 of 16 band samples. Use the specified tray, exact non-overlap and 10% seam-set distance. Follow docs/FORMAT.md.",
+  "points": 3,
+  "slot_path": "assemblies/m017.json",
+  "check_kind": "auto",
+  "depends_on": [],
+  "spec": {
+    "tier": "standard",
+    "board": "sundial-stone",
+    "min_shards": 31,
+    "max_shards": 31,
+    "min_cycles": 4,
+    "min_joins": 34,
+    "min_seam_mm": 538,
+    "max_components": 1,
+    "max_seam_err": 0,
+    "min_color_match": 13,
+    "survey": "s008:3",
+    "min_distance_pct": 10
+  },
+  "detail": {
+    "summary": "Trace the hour arcs across the broken sundial stone. Record 4 closed circuits so the arrangement can be checked from more than one direction.",
+    "tier": "standard",
+    "effort": {
+      "minutes": 30,
+      "model": "standard",
+      "why": "Propagate rigid frames across the tray and select a loop-rich group."
+    },
+    "preview": "thumbs/slot-m017.svg",
+    "needs": [
+      "Place exactly 31 shards in one island.",
+      "Verify at least 34 joins, 4 independent loops and 538 mm of seam.",
+      "Record survey edge s008:3. Leave other survey edges unrecorded.",
+      "Match every vertex and at least 13 of 16 band samples."
+    ]
+  }
+}

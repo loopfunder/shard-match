@@ -1,0 +1,40 @@
+{
+  "item_id": "m031",
+  "title": "Textile Sampler — Full restoration",
+  "brief": "Recover all 79 surviving fragments of the woven diamonds. The completed survey preserves the 11 losses in the original plate. Place exactly 79 shards in one island. Verify at least 94 joins, 16 independent loops and 992 mm of seam. Record survey edge s016:3. Leave other survey edges unrecorded. Match every vertex and at least 14 of 16 band samples.",
+  "acceptance": "Place exactly 79 shards in one island. Verify at least 94 joins, 16 independent loops and 992 mm of seam. Record survey edge s016:3. Leave other survey edges unrecorded. Match every vertex and at least 14 of 16 band samples. Use the specified tray, exact non-overlap and 10% seam-set distance. Follow docs/FORMAT.md.",
+  "points": 6,
+  "slot_path": "assemblies/m031.json",
+  "check_kind": "auto",
+  "depends_on": [],
+  "spec": {
+    "tier": "showcase",
+    "board": "textile-sampler",
+    "min_shards": 79,
+    "max_shards": 79,
+    "min_cycles": 16,
+    "min_joins": 94,
+    "min_seam_mm": 992,
+    "max_components": 1,
+    "max_seam_err": 0,
+    "min_color_match": 14,
+    "survey": "s016:3",
+    "min_distance_pct": 10
+  },
+  "detail": {
+    "summary": "Recover all 79 surviving fragments of the woven diamonds. The completed survey preserves the 11 losses in the original plate.",
+    "tier": "showcase",
+    "effort": {
+      "minutes": 55,
+      "model": "heavy",
+      "why": "Resolve the entire component, check each closure and audit the foreign material."
+    },
+    "preview": "thumbs/slot-m031.svg",
+    "needs": [
+      "Place exactly 79 shards in one island.",
+      "Verify at least 94 joins, 16 independent loops and 992 mm of seam.",
+      "Record survey edge s016:3. Leave other survey edges unrecorded.",
+      "Match every vertex and at least 14 of 16 band samples."
+    ]
+  }
+}

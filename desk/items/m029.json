@@ -1,0 +1,40 @@
+{
+  "item_id": "m029",
+  "title": "Star Planisphere — Full restoration",
+  "brief": "Recover all 56 surviving fragments of the star chains. The completed survey preserves the 8 losses in the original plate. Place exactly 56 shards in one island. Verify at least 67 joins, 12 independent loops and 909 mm of seam. Record survey edge s058:4. Leave other survey edges unrecorded. Match every vertex and at least 14 of 16 band samples.",
+  "acceptance": "Place exactly 56 shards in one island. Verify at least 67 joins, 12 independent loops and 909 mm of seam. Record survey edge s058:4. Leave other survey edges unrecorded. Match every vertex and at least 14 of 16 band samples. Use the specified tray, exact non-overlap and 10% seam-set distance. Follow docs/FORMAT.md.",
+  "points": 6,
+  "slot_path": "assemblies/m029.json",
+  "check_kind": "auto",
+  "depends_on": [],
+  "spec": {
+    "tier": "showcase",
+    "board": "star-planisphere",
+    "min_shards": 56,
+    "max_shards": 56,
+    "min_cycles": 12,
+    "min_joins": 67,
+    "min_seam_mm": 909,
+    "max_components": 1,
+    "max_seam_err": 0,
+    "min_color_match": 14,
+    "survey": "s058:4",
+    "min_distance_pct": 10
+  },
+  "detail": {
+    "summary": "Recover all 56 surviving fragments of the star chains. The completed survey preserves the 8 losses in the original plate.",
+    "tier": "showcase",
+    "effort": {
+      "minutes": 55,
+      "model": "heavy",
+      "why": "Resolve the entire component, check each closure and audit the foreign material."
+    },
+    "preview": "thumbs/slot-m029.svg",
+    "needs": [
+      "Place exactly 56 shards in one island.",
+      "Verify at least 67 joins, 12 independent loops and 909 mm of seam.",
+      "Record survey edge s058:4. Leave other survey edges unrecorded.",
+      "Match every vertex and at least 14 of 16 band samples."
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "item_id": "m032",
+  "title": "Fresco Medallion — Full restoration",
+  "brief": "Recover all 96 surviving fragments of the painted petals. The completed survey preserves the 14 losses in the original plate. Place exactly 96 shards in one island. Verify at least 115 joins, 20 independent loops and 1213 mm of seam. Record survey edge s048:4. Leave other survey edges unrecorded. Match every vertex and at least 14 of 16 band samples.",
+  "acceptance": "Place exactly 96 shards in one island. Verify at least 115 joins, 20 independent loops and 1213 mm of seam. Record survey edge s048:4. Leave other survey edges unrecorded. Match every vertex and at least 14 of 16 band samples. Use the specified tray, exact non-overlap and 10% seam-set distance. Follow docs/FORMAT.md.",
+  "points": 6,
+  "slot_path": "assemblies/m032.json",
+  "check_kind": "auto",
+  "depends_on": [],
+  "spec": {
+    "tier": "showcase",
+    "board": "fresco-medallion",
+    "min_shards": 96,
+    "max_shards": 96,
+    "min_cycles": 20,
+    "min_joins": 115,
+    "min_seam_mm": 1213,
+    "max_components": 1,
+    "max_seam_err": 0,
+    "min_color_match": 14,
+    "survey": "s048:4",
+    "min_distance_pct": 10
+  },
+  "detail": {
+    "summary": "Recover all 96 surviving fragments of the painted petals. The completed survey preserves the 14 losses in the original plate.",
+    "tier": "showcase",
+    "effort": {
+      "minutes": 55,
+      "model": "heavy",
+      "why": "Resolve the entire component, check each closure and audit the foreign material."
+    },
+    "preview": "thumbs/slot-m032.svg",
+    "needs": [
+      "Place exactly 96 shards in one island.",
+      "Verify at least 115 joins, 20 independent loops and 1213 mm of seam.",
+      "Record survey edge s048:4. Leave other survey edges unrecorded.",
+      "Match every vertex and at least 14 of 16 band samples."
+    ]
+  }
+}
