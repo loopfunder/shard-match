@@ -124,7 +124,7 @@ export function makeThumbs(index, destination = root) {
       '',
     );
   }
-  for (const item of index.slots) {
+  for (const item of [...index.slots, ...(index.briefs ?? [])]) {
     const b = loadBoard(item.spec.board),
       id = item.item_id,
       level = ['starter', 'standard', 'showcase'].indexOf(item.detail.tier);

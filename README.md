@@ -44,3 +44,11 @@ On the main branch the trusted workflow verifies the combined inventory, resolve
 Enable Pages from Actions, require the trusted check on the current base, and require owner review of the protected checker and workflows. Restrict branch bypass and force pushes. Competing merges require a fresh inventory comparison before acceptance. Keep the desk application responsible for controlled removals.
 
 The code uses [Apache 2.0](LICENSE). Submitted reassemblies use [CC BY 4.0](LICENSE-ASSEMBLIES). The original studio plate illustrations and fracture data are dedicated to the public domain. See [NOTICE](NOTICE).
+
+## Watch the restoration archive
+
+Below the restoration bench, **Happening now** shows active surveys and the most recent published plates. Select an open survey to reserve that specific slot on the contributor desk. Survey claims and pending checks appear beside their slot. The restoration appears when the public archive publishes it. **Show visitors** displays other visitors at the plates they are looking at when the presence service is available.
+
+Open [the replay](?replay=1) to follow placements and withdrawals in order. Pause, scrub, change speed or return to live. With reduced motion the replay waits for you to press Play. When the desk cannot be reached, the published archive remains available and the replay labels its fallback order.
+
+To generate replay media locally, build the archive and start the static server as above. With Playwright and ffmpeg already available, run `node tools/make-replay.mjs http://localhost:8080/`. This writes `shots/replay.webm` and `shots/replay.jpg`. The optional second argument selects another output directory. To refresh the [shareable film](src/replay-media/replay.webm) and its [poster](src/replay-media/replay.jpg), pass `src/replay-media` as the output directory. These files ship in the existing public asset folder. `PLAYWRIGHT_MODULE` and `CHROMIUM_PATH` can point to an existing Playwright module and headless Chromium executable. With the same server and tools, `node tools/verify-archive.mjs http://localhost:8080/` runs the phone and desktop visitor checks against local activity fixtures. Use `node tools/registry/build-assemblies-index.mjs` for the history-backed contributor credits.

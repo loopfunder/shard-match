@@ -16,6 +16,7 @@ export function main() {
     json = (path) => JSON.parse(readFileSync(at(path)));
   const pieces = [],
     slots = [],
+    briefs = [],
     published = new Set(readdirSync(at('assemblies'))),
     reserved = json('desk/kit.json').seedIds;
   for (const file of readdirSync(at('desk/items')).sort()) {
@@ -23,6 +24,10 @@ export function main() {
     if (!published.has(file)) {
       if (!reserved.includes(item.item_id)) slots.push(item);
       continue;
+    }
+    if (!reserved.includes(item.item_id)) {
+      const { item_id, title, points, detail, spec } = item;
+      briefs.push({ item_id, title, points, detail, spec: { board: spec.board, survey: spec.survey, min_shards: spec.min_shards } });
     }
     const { piece, stats } = judge(
       readFileSync(at(item.slot_path), 'utf8'),
@@ -34,7 +39,7 @@ export function main() {
       (Number(piece.id.slice(1)) <= 3 ? 'Loopfunder' : 'unknown');
     pieces.push({ ...piece, author, stats, tier: item.detail.tier });
   }
-  const index = { pieces, slots };
+  const index = { pieces, slots, briefs };
   makeThumbs(index);
   writeFileSync(at('assemblies/index.json'), JSON.stringify(index) + '\n');
   console.log(

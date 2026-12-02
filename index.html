@@ -36,6 +36,22 @@
       <div id="app">
         <p class="wrap loading">Opening the restoration archive…</p>
       </div>
+      <div id="world-parking" hidden>
+        <section id="world-tools" class="wrap activity" aria-label="Restoration activity">
+          <div class="section-head"><h2>Happening now</h2><a id="replay-link" class="btn" href="?replay=1">Replay</a></div>
+          <div id="live-panel"><ul id="activity-list" aria-live="polite" aria-relevant="additions text"></ul>
+            <button id="visitors" class="quiet" type="button" aria-pressed="false">Show visitors</button> <span id="visitor-count"></span>
+          </div>
+          <div id="replay-panel" hidden>
+            <label for="scrubber">Restoration history</label>
+            <input id="scrubber" type="range" min="0" max="0" value="0" disabled>
+            <div class="replay-actions"><button id="play" class="btn" type="button" disabled>Play</button>
+              <label>Speed <select id="speed"><option value="1">1×</option><option value="4">4×</option><option value="16">16×</option></select></label>
+              <button class="quiet" id="back-live" type="button">Back to live</button>
+            </div><p id="replay-status"></p><small id="replay-source"></small>
+          </div>
+        </section>
+      </div>
     </main>
     <footer>
       <div class="wrap foot">
@@ -48,7 +64,7 @@
     </footer>
     <noscript
       >Enable JavaScript to handle the plates. The three original studies can
-      also be inspected as images. <a href="thumbs/m001.svg">Compass</a> ·
+      also be inspected as images. <a href="src/replay-media/replay.webm">Watch the restoration replay</a>. <a href="thumbs/m001.svg">Compass</a> ·
       <a href="thumbs/m002.svg">Botanical</a> ·
       <a href="thumbs/m003.svg">Harbor</a>.</noscript
     >

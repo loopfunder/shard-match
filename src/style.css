@@ -843,3 +843,31 @@ button:disabled {
   display: block;
   height: 9px;
 }
+
+.activity { padding-block: 24px; border-bottom: 1px solid var(--rule); }
+.activity h2 { font-size: clamp(25px, 4vw, 36px); }
+.activity .section-head { margin-bottom: 12px; }
+.activity ul { padding-left: 1.2em; margin: 0 0 12px; color: var(--muted); }
+.activity .quiet { text-decoration: underline; }
+.activity input[type=range] { width: 100%; display: block; margin: 12px 0; }
+.replay-actions { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+.activity #replay-status { margin-top: 10px; }
+.historical-plate { border: 1px dashed var(--rule); padding: 20px; }
+.slot-state:not(:empty) { display: block; color: var(--ink); }
+.visitor-marker { color: #c48b3c; margin-inline-start: 4px; }
+.arrived { animation: placed 1.4s ease-out; }
+@keyframes placed { from { outline: 3px solid #a67536; } to { outline: 3px solid transparent; } }
+@media (prefers-reduced-motion: reduce) { .arrived { animation: none; } }
+[hidden] { display: none !important; }
+
+.slot:is([data-state=submitted],[data-state=checked],[data-state=agreeing]) summary {
+  animation: checking 2.2s ease-in-out infinite alternate;
+}
+@keyframes checking { from { outline: 1px solid transparent; } to { outline: 1px solid #9a783f; } }
+@media (prefers-reduced-motion: reduce) {
+  .slot:is([data-state=submitted],[data-state=checked],[data-state=agreeing]) summary { animation: none; outline: 1px solid #9a783f; }
+}
+
+#app[data-replaying=true] .plate-card .round { display: none; }
+.activity input[type=range] { accent-color: var(--ink); }
+.activity button.quiet { background: transparent; border: 0; padding: 4px 0; }

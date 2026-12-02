@@ -1,3 +1,6 @@
+import { LiveArchive, claimUrl, desk as endpoint, poll, readDesk, relative, stateLabel } from './live.js';
+import { playback } from './replay.js';
+import { presence } from './presence.js';
 import {
   frame,
   geometry,
@@ -35,6 +38,11 @@ const disciplines = [
   'Decorative arts',
   'Ornament',
 ];
+const archive = new LiveArchive();
+const briefs = new Map();
+const tools = document.getElementById('world-tools');
+const parking = document.getElementById('world-parking');
+let replayFrame, replaying = false, player, peers, focusedSlot, recentPeers = [], deskOnline = false;
 let index,
   version = 0,
   active = null,
@@ -234,21 +242,28 @@ function mountBench(piece, board, detail) {
   return { toggleSpread, toggleSeams, stop: () => cancelAnimationFrame(raf) };
 }
 function card(p, i) {
-  return `<a class="plate-card" href="#${p.id}"><div class="art"><img src="thumbs/${p.id}.svg" alt="Restored fragments of ${safe(p.title)}"><span class="folio">${p.id.toUpperCase()}</span></div><div class="cardmeta micro"><span>${safe(p.board.replaceAll('-', ' '))}</span><span>${safe(p.tier)}</span></div><h3>${safe(p.title)}</h3><div class="cardfoot"><span>${p.stats.shards} shards · ${p.stats.joins} joins · ${safe(p.author)}</span><span class="round" aria-hidden="true">↗</span></div></a>`;
+  return `<a class="plate-card" data-plate="${p.id}" href="#${p.id}"><div class="art"><img src="thumbs/${p.id}.svg" alt="Restored fragments of ${safe(p.title)}"><span class="folio">${p.id.toUpperCase()}</span></div><div class="cardmeta micro"><span>${safe(p.board.replaceAll('-', ' '))}</span><span>${safe(p.tier)}</span></div><h3>${safe(p.title)}</h3><div class="cardfoot"><span>${p.stats.shards} shards · ${p.stats.joins} joins · ${safe(p.author)}</span><span class="round" aria-hidden="true">↗</span></div></a>`;
 }
 function showSlots(tier) {
-  const filtered = index.slots.filter((i) => !tier || i.detail.tier === tier);
-  app.querySelector('#slot-count').textContent = filtered.length + ' open';
+  const openIds = [...app.querySelectorAll('details.slot[open]')].map(el => el.dataset.plate);
+  const focus = document.activeElement;
+  const focusedId = focus?.closest('details.slot')?.dataset.plate;
+  const focusClass = focus?.matches('.btn') ? '.btn' : focus?.matches('.quiet') ? '.quiet' : 'summary';
+  const filtered = available().filter((i) => !tier || i.detail.tier === tier);
+  app.querySelector('#slot-count').textContent = filtered.filter(i => !archive.marker(i.item_id)).length + ' open';
   app.querySelector('#slots').innerHTML =
     filtered
       .map(
         (i) =>
-          `<details class="slot"><summary><img src="${i.detail.preview}" loading="lazy" alt=""><span><small>${i.item_id.toUpperCase()}</small><strong>${safe(i.title)}</strong></span><span class="tag">${i.detail.tier}</span><span class="effort">~${i.detail.effort.minutes} min · ${i.points} pt</span><span class="plus" aria-hidden="true">+</span></summary><div class="info"><p>${safe(i.detail.summary)}</p><ul>${i.detail.needs.map((n) => '<li>' + safe(n) + '</li>').join('')}</ul><p>${safe(i.detail.effort.model)} compute · ${safe(i.detail.effort.why)}</p><div class="actions"><a class="btn" href="${desk}">Add this piece with your own agent ↗</a><a class="quiet" href="boards/${i.spec.board}.json">Tray data ↓</a></div></div></details>`,
+          `<details class="slot" data-plate="${i.item_id}" data-state="${archive.marker(i.item_id)?.state ?? 'open'}" ${openIds.includes(i.item_id) ? 'open' : ''}><summary><img src="${i.detail.preview}" loading="lazy" alt=""><span><small>${i.item_id.toUpperCase()}</small><strong>${safe(i.title)}</strong></span><span class="tag">${safe(i.detail.tier)} <span class="slot-state">${safe(archive.marker(i.item_id) ? stateLabel(archive.marker(i.item_id)) : '')}</span></span><span class="effort">~${i.detail.effort.minutes} min · ${i.points} pt</span><span class="plus" aria-hidden="true">+</span></summary><div class="info"><p>${safe(i.detail.summary)}</p><ul>${i.detail.needs.map((n) => '<li>' + safe(n) + '</li>').join('')}</ul><p>${safe(i.detail.effort.model)} effort · ${safe(i.detail.effort.why)}</p><p>Reserve this survey on the desk, then give the instructions to your agent.</p><div class="actions">${archive.marker(i.item_id) ? '' : '<a class="btn" href="' + claimUrl(i.item_id) + '">Claim this spot ↗</a>'}<a class="quiet" href="boards/${i.spec.board}.json">Tray data ↓</a></div></div></details>`,
       )
       .join('') || '<p>All surveys in this tier are filled.</p>';
+  if (focusedId) app.querySelector('details[data-plate="'+focusedId+'"] '+focusClass)?.focus({preventScroll:true});
+  if (focusedId && document.activeElement === document.body) app.querySelector('details[data-plate="'+focusedId+'"] summary')?.focus({preventScroll:true});
+  paintVisitors();
 }
 async function landing(v, anchor) {
-  const pieces = [...index.pieces].sort(
+  const pieces = [...archive.pieces()].sort(
       (a, b) =>
         (b.tier === 'showcase') - (a.tier === 'showcase') ||
         a.id.localeCompare(b.id),
@@ -256,26 +271,32 @@ async function landing(v, anchor) {
     p = pieces[0];
   const board = p ? await boardFor(p.board) : null;
   if (v !== version) return;
-  app.innerHTML = `<section class="hero"><div class="wrap hero-grid"><div class="hero-copy"><div class="over">The restoration archive</div><h1>An archive<br>in <em>fragments.</em></h1><p>Explore fractured maps, mosaics and botanical plates. Fit the surviving shards together and trace the seams that hold each restoration.</p><div class="actions">${p ? '<a class="btn primary" href="#' + p.id + '">Inspect the plate <span>↗</span></a>' : ''}<a class="quiet" href="#cabinet">Browse cabinet ↓</a></div></div>${p ? benchHtml() : '<p>The trays are ready for their first restoration.</p>'}</div></section>
+  parking.append(tools);
+  app.innerHTML = `<section class="hero" data-featured="${p?.id ?? ''}"><div class="wrap hero-grid"><div class="hero-copy"><div class="over">The restoration archive</div><h1>An archive<br>in <em>fragments.</em></h1><p>Explore fractured maps, mosaics and botanical plates. Fit the surviving shards together and trace the seams that hold each restoration.</p><div class="actions">${p ? '<a class="btn primary" href="#' + p.id + '">Inspect the plate <span>↗</span></a>' : ''}<a class="quiet" href="#cabinet">Browse cabinet ↓</a></div></div>${p ? benchHtml() : '<p>The trays are ready for their first restoration.</p>'}</div></section>
   <section id="cabinet" class="catalogue wrap"><div class="section-head"><div><div class="over">Permanent collection</div><h2>The plate cabinet</h2></div><span class="section-count">${String(pieces.length).padStart(2, '0')} restorations</span></div><div class="cabinet-grid">${pieces.map(card).join('')}</div></section>
   <section class="surveys" id="surveys"><div class="wrap"><div class="section-head"><div><div class="over">Contributor desk</div><h2>Open plate slots</h2></div><div class="slot-nav"><span class="section-count" id="slot-count"></span><select class="filter" aria-label="Filter slot tier"><option value="">All tiers</option><option value="starter">Starter</option><option value="standard">Standard</option><option value="showcase">Showcase</option></select></div></div><div id="slots"></div><div class="actions"><a class="btn" href="${desk}">Add a piece with your own agent ↗</a></div></div></section>`;
+  app.querySelector('#cabinet').before(tools);
   if (p) active = mountBench(p, board, false);
   showSlots('');
   const filter = app.querySelector('.filter');
   filter.onchange = () => showSlots(filter.value);
   document.title = 'Shard Match · The restoration archive';
   routeType = 'home';
+  paintArchive();
   scrollToAnchor(anchor);
 }
 function scrollToAnchor(anchor) {
-  if (['cabinet', 'surveys', 'main'].includes(anchor))
+  const slot = /^m\d{3}$/.test(anchor) && app.querySelector('details[data-plate="'+anchor+'"]');
+  if (slot) { slot.open = true; slot.querySelector('summary').focus(); return; }
+  if (['cabinet', 'surveys', 'main', 'world-tools'].includes(anchor))
     document.getElementById(anchor)?.scrollIntoView();
   else window.scrollTo(0, 0);
 }
 function cycle(n) {
-  const i = index.pieces.findIndex((p) => p.id === location.hash.slice(1));
+  const pieces = archive.pieces();
+  const i = pieces.findIndex((p) => p.id === location.hash.slice(1));
   location.hash =
-    index.pieces[(i + n + index.pieces.length) % index.pieces.length].id;
+    pieces[(i + n + pieces.length) % pieces.length].id;
 }
 async function record(p, v) {
   const b = await boardFor(p.board);
@@ -283,7 +304,8 @@ async function record(p, v) {
   const s = p.stats,
     colors = palette(b),
     decoys = trayDecoys(b);
-  app.innerHTML = `<article class="wrap record"><div class="record-top"><a href="#cabinet">← Plate cabinet</a><div class="step"><button id="prev" aria-label="Previous restoration">←</button><button id="next" aria-label="Next restoration">→</button></div></div><div class="over">${p.id.toUpperCase()} / ${disciplines[b.serial - 1]}</div><h1 tabindex="-1">${safe(p.title)}</h1><p class="byline">Restored by <strong>${safe(p.author)}</strong> · ${safe(b.title)} · ${p.tier} survey</p><div class="record-grid"><div>${benchHtml(true)}<p class="micro" style="margin-top:9px">Space · lift or restore &nbsp; S · seams &nbsp; ← → · plates</p></div><aside><div class="over">Object record</div><p style="margin-top:10px">${safe(b.note)}</p><div class="stats">${[
+  parking.append(tools);
+  app.innerHTML = `<article class="wrap record" data-plate="${p.id}"><div class="record-top"><a href="#cabinet">← Plate cabinet</a><div class="step"><button id="prev" aria-label="Previous restoration">←</button><button id="next" aria-label="Next restoration">→</button></div></div><div class="over">${p.id.toUpperCase()} / ${disciplines[b.serial - 1]}</div><h1 tabindex="-1">${safe(p.title)}</h1><p class="byline">Restored by <strong>${safe(p.author)}</strong> · ${safe(b.title)} · ${p.tier} survey</p><div class="record-grid"><div>${benchHtml(true)}<p class="micro" style="margin-top:9px">Space · lift or restore &nbsp; S · seams &nbsp; ← → · plates</p></div><aside><div class="over">Object record</div><p style="margin-top:10px">${safe(b.note)}</p><div class="stats">${[
     ['Placed shards', s.shards + ' / ' + b.total],
     ['Verified joins', s.joins],
     ['Verified seam', mm(s.seam) + ' mm'],
@@ -309,6 +331,7 @@ async function record(p, v) {
       '',
     )}</div><p>${decoys.length} foreign fragments have no complementary fracture in this tray.</p><div class="actions"><a class="btn" href="${desk}">Add a piece with your own agent ↗</a><a class="quiet" href="assemblies/${p.id}.json" download>Download survey ↓</a></div></section></article>`;
   active = mountBench(p, b, true);
+  recordRevision = JSON.stringify(p);
   app.querySelector('#prev').onclick = () => cycle(-1);
   app.querySelector('#next').onclick = () => cycle(1);
   document.title = p.title + ' · Shard Match';
@@ -319,7 +342,7 @@ async function record(p, v) {
 async function route() {
   const v = ++version,
     id = location.hash.slice(1),
-    p = index.pieces.find((p) => p.id === id);
+    p = !replaying && archive.pieces().find((p) => p.id === id);
   if (!p && routeType === 'home') {
     scrollToAnchor(id);
     return;
@@ -348,12 +371,179 @@ addEventListener('keydown', (e) => {
   if (e.key === 'ArrowLeft') cycle(-1);
   if (e.key === 'ArrowRight') cycle(1);
 });
+const get = id => document.getElementById(id);
+function available() {
+  const result = new Map(index.slots.map(slot => [slot.item_id, slot]));
+  for (const id of archive.removed.keys()) if (briefs.has(id)) result.set(id, briefs.get(id));
+  for (const piece of archive.pieces()) result.delete(piece.id);
+  return [...result.values()].sort((a, b) => a.item_id.localeCompare(b.item_id));
+}
+function receiveIndex(data) {
+  if (!Array.isArray(data?.pieces) || !Array.isArray(data.slots)) throw Error('Invalid restoration archive');
+  for (const slot of [...data.slots, ...(data.briefs ?? [])]) briefs.set(slot.item_id, slot);
+  index = data;
+  archive.publish(index);
+}
+function paintVisitors() {
+  app.querySelectorAll('.visitor-marker').forEach(el => el.remove());
+  if (replaying) return;
+  for (const peer of recentPeers) {
+    if (!peer.slot) continue;
+    const target = app.querySelector('[data-plate="'+peer.slot+'"] .folio, [data-plate="'+peer.slot+'"] .tag');
+    if (!target) continue;
+    const el = document.createElement('span');
+    el.className = 'visitor-marker';
+    el.textContent = '●';
+    el.title = peer.label + ' is viewing this plate';
+    el.setAttribute('aria-label',el.title);
+    target.append(el);
+  }
+}
+function activityStrip() {
+  const lines = [];
+  for (const slot of available()) {
+    const row = archive.marker(slot.item_id);
+    if (row) lines.push(slot.title + ' · ' + stateLabel(row) + ' · ' + relative(row.since ?? row.at));
+  }
+  const arrivals = archive.pieces().map(p => ({
+    p, at: archive.accepted.get(p.id)?.at ?? archive.observed.get(p.id)
+  })).filter(r => r.at).sort((a,b) => new Date(b.at)-new Date(a.at)).slice(0,4);
+  for (const {p, at} of arrivals) lines.push(p.title + ' · Placed by ' + p.author + ' · ' + relative(at));
+  if (!lines.length) lines.push(deskOnline ? 'No restorations in progress.' : 'Showing the published collection.');
+  const list = get('activity-list');
+  const key = JSON.stringify(lines);
+  if (list.dataset.lines === key) return;
+  const items = lines.map(line => { const li = document.createElement('li'); li.textContent = line; return li; });
+  list.replaceChildren(...items);
+  list.dataset.lines = key;
+}
+async function updateFeatured(piece) {
+  const hero = app.querySelector('.hero');
+  if (!hero || hero.dataset.featured === (piece?.id ?? '')) return;
+  hero.dataset.featured = piece?.id ?? '';
+  const board = piece ? await boardFor(piece.board) : null;
+  if (!hero.isConnected || hero.dataset.featured !== (piece?.id ?? '')) return;
+  active?.stop();
+  const grid = hero.querySelector('.hero-grid');
+  grid.lastElementChild.remove();
+  const link = hero.querySelector('.primary');
+  if (piece) {
+    grid.insertAdjacentHTML('beforeend',benchHtml());
+    if (link) link.href = '#'+piece.id;
+    else hero.querySelector('.actions').insertAdjacentHTML('afterbegin','<a class="btn primary" href="#'+piece.id+'">Inspect the plate ↗</a>');
+    active = mountBench(piece,board,false);
+  } else {
+    link?.remove();
+    active = null;
+    const empty = document.createElement('p'); empty.textContent = 'The trays are ready for their first restoration.'; grid.append(empty);
+  }
+}
+let cabinetKey, slotKey, recordRevision;
+function paintArchive() {
+  if (routeType !== 'home') return;
+  const pieces = [...(replayFrame?.pieces ?? archive.pieces())].sort((a,b) =>
+    Number(b.tier === 'showcase') - Number(a.tier === 'showcase') || a.id.localeCompare(b.id));
+  const outlines = replayFrame?.outlines ?? [];
+  const grid = app.querySelector('.cabinet-grid');
+  const nextKey = JSON.stringify([pieces, outlines, replaying]);
+  if (grid.dataset.painted !== 'yes' || nextKey !== cabinetKey) {
+    const focus = document.activeElement?.closest('.plate-card')?.dataset.plate;
+    grid.innerHTML = pieces.map(card).join('');
+    if (replaying) for (const tile of grid.querySelectorAll('a')) tile.removeAttribute('href');
+    for (const id of outlines) {
+      const ghost = document.createElement('article');
+      ghost.className = 'historical-plate'; ghost.dataset.outline = id;
+      ghost.textContent = (briefs.get(id)?.title ?? id.toUpperCase()) + ' · Historical placement';
+      grid.append(ghost);
+    }
+    for (const tile of grid.querySelectorAll('[data-plate]')) {
+      const observed = archive.observed.get(tile.dataset.plate);
+      if (!replaying && observed && Date.now()-observed < 15000) tile.classList.add('arrived');
+    }
+    if (focus) grid.querySelector('[data-plate="'+focus+'"]')?.focus({preventScroll:true});
+    grid.dataset.painted = 'yes'; cabinetKey = nextKey;
+    app.querySelector('#cabinet .section-count').textContent = (pieces.length+outlines.length) + ' restorations';
+    paintVisitors();
+  }
+  app.dataset.replaying = String(replaying);
+  app.querySelector('.hero').hidden = replaying;
+  app.querySelector('.surveys').hidden = replaying;
+  get('live-panel').hidden = replaying;
+  tools.querySelector('h2').textContent = replaying ? 'Archive replay' : 'Happening now';
+  if (replaying) return;
+  void updateFeatured(pieces[0]).catch(() => {});
+  activityStrip();
+  const nextSlots = JSON.stringify(available().map(i => [i,archive.marker(i.item_id)]));
+  if (nextSlots !== slotKey) { showSlots(app.querySelector('.filter').value); slotKey = nextSlots; }
+}
+function updateView() {
+  if (routeType === 'record') {
+    const latest = archive.pieces().find(p => '#'+p.id === location.hash);
+    if (!latest || JSON.stringify(latest) !== recordRevision) {
+      routeType = ''; void route(); return;
+    }
+  }
+  if (replaying) player?.updateEnd();
+  paintArchive();
+}
+const readIndex = poll(async (signal,cancelled) => {
+  const data = await readDesk('assemblies/index.json',signal);
+  if (cancelled.aborted) return;
+  receiveIndex(data); updateView();
+}, () => {});
+const readActivity = poll(async (signal,cancelled) => {
+  const url = endpoint('activity');
+  if (archive.cursor !== null) url.searchParams.set('since',archive.cursor);
+  const data = await readDesk(url,signal);
+  if (cancelled.aborted) return;
+  archive.activity(data); deskOnline = true; updateView();
+}, () => { deskOnline = false; archive.live.clear(); updateView(); });
+let wantVisitors = !reduced.matches;
+function visibility() {
+  const visible = !document.hidden;
+  readIndex(visible); readActivity(visible);
+  peers?.enable(visible && !replaying && wantVisitors);
+}
+function visitorControl() {
+  get('visitors').setAttribute('aria-pressed',String(wantVisitors));
+  get('visitors').textContent = wantVisitors ? 'Hide visitors' : 'Show visitors';
+}
+function setup() {
+  const knownIds = () => new Set([...briefs.keys(), ...archive.pieces().map(p => p.id)]);
+  peers = presence({
+    bounds: () => ({width:6,height:6,slots:knownIds()}),
+    change(list,count) { recentPeers=list; get('visitor-count').textContent = count ? count+' here' : ''; paintVisitors(); },
+    unavailable() { get('visitors').hidden = true; }
+  });
+  visitorControl();
+  get('visitors').onclick = () => { wantVisitors = !wantVisitors; visitorControl(); visibility(); };
+  reduced.addEventListener('change',() => { if (reduced.matches) { wantVisitors = false; visitorControl(); visibility(); } });
+  function locate(e) {
+    const id = e.target.closest?.('[data-plate]')?.dataset.plate ?? (routeType === 'record' ? location.hash.slice(1) : null);
+    if (!id || !knownIds().has(id) || id === focusedSlot) return;
+    focusedSlot = id; const n = Number(id.slice(1))-1;
+    peers.move({x:(n%6)+0.5,y:Math.floor(n/6)+0.5,slot:id});
+  }
+  app.addEventListener('focusin',locate);
+  app.addEventListener('pointerover',locate);
+  player = playback({
+    world:() => ({pieces:archive.pieces(),slots:[...knownIds()].map(id => ({id}))}),
+    draw(frame) { replayFrame = frame; paintArchive(); },
+    mode(enabled) { replaying = enabled; visibility(); },
+    reduced
+  });
+  document.addEventListener('visibilitychange',visibility);
+  addEventListener('pagehide',() => { readIndex(false); readActivity(false); peers.enable(false); });
+  addEventListener('pageshow',visibility);
+  visibility();
+}
 try {
-  index = await fetchJson('assemblies/index.json');
+  receiveIndex(await fetchJson('assemblies/index.json'));
   addEventListener('hashchange', route);
+  setup();
+  await player.sync();
   await route();
 } catch (error) {
-  app.innerHTML =
-    '<p class="wrap loading">The archive could not open. Reload the page to try again.</p>';
+  app.innerHTML = '<p class="wrap loading">The archive could not open. Reload the page to try again.</p>';
   console.error(error);
 }
