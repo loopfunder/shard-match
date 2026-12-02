@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { LiveArchive, claimUrl, poll } from '../src/live.js';
 import { replaySteps } from '../src/replay.js';
+import { readFileSync } from 'node:fs';
 
 const piece = {id:'m016', title:'Restoration', author:'~builder'};
 const slot = {item_id:'m004', title:'Open tray'};
@@ -27,13 +28,40 @@ test('a plate claim, check, publication, withdrawal and reopening follow the two
   world.publish({pieces:[piece],slots:[slot]});
   assert.equal(world.marker('m004'),undefined);
 });
-test('replay shows a historical outline, removes it, and ends at the exact published archive', () => {
+test('replay leaves a removed piece out entirely and ends at the exact published archive', () => {
   const plan=replaySteps([piece],[{id:'m004'},{id:'m016'}],[item]);
   assert.equal(plan.frame(0).count,0);
-  assert.ok(plan.steps.some((_,i)=>plan.frame(i+1).outlines.includes('m004')));
+  assert.ok(plan.steps.every(step => step.id !== 'm004'));
+  assert.ok(plan.steps.every((_,i)=>!plan.frame(i+1).outlines.includes('m004')));
   assert.deepEqual(plan.frame(plan.steps.length).pieces,[piece]);
   assert.deepEqual(plan.frame(plan.steps.length).outlines,[]);
   assert.deepEqual(replaySteps([piece],[{id:'m016'}],[]).frame(1).pieces,[piece]);
+});
+
+test('a refill arrives as a normal placement after its slot was removed', () => {
+  const refill = {id:'m004', title:'Refill', author:'~new'};
+  const history = [item, {item_id:'m004', title:'Refill', handle:'~new', accepted_at:'2026-01-03'}];
+  const plan = replaySteps([piece, refill], [{id:'m004'},{id:'m016'}], history);
+  assert.deepEqual(plan.steps.map(s => [s.id, s.date]), [['m016', null], ['m004', '2026-01-03']]);
+  assert.ok(plan.steps.every(step => !('remove' in step)));
+  assert.deepEqual(plan.frame(2).pieces, [piece, refill]);
+  assert.match(readFileSync(new URL('../src/replay.js', import.meta.url), 'utf8'), /' placed'/);
+  assert.doesNotMatch(readFileSync(new URL('../src/replay.js', import.meta.url), 'utf8'), /' removed'/);
+});
+
+test('the public feed lists arrivals only: removed incarnations leave no line', () => {
+  const world = new LiveArchive();
+  world.publish({pieces:[piece], slots:[slot]});
+  world.activity(page([],[
+    {item_id:'m004',kind:'accepted',seq:1,handle:'~old',at:'2026-01-01T00:00:00Z'},
+    {item_id:'m004',kind:'removed',seq:2,handle:'~old',at:'2026-01-02T00:00:00Z'},
+    {item_id:'m016',kind:'accepted',seq:3,handle:'~builder',at:'2026-01-02T12:00:00Z'},
+  ],'c1'));
+  assert.deepEqual(world.arrivals().map(r => r.p.id), ['m016']);
+  const refill = {id:'m004',title:'Refill',author:'~new'};
+  world.activity(page([],[{item_id:'m004',kind:'accepted',seq:4,handle:'~new',at:'2026-01-03T00:00:00Z'}],'c2'));
+  world.publish({pieces:[piece, refill], slots:[]});
+  assert.deepEqual(world.arrivals().map(r => [r.p.id, r.at]), [['m004','2026-01-03T00:00:00Z'], ['m016','2026-01-02T12:00:00Z']]);
 });
 
 test('the local archive continues to show published pieces without the desk', () => {
@@ -48,14 +76,14 @@ test('the local archive continues to show published pieces without the desk', ()
   assert.equal(archive.observed.has('m004'),false);
 });
 
-test('replay orders submillisecond placements before the matching removal', () => {
+test('replay orders submillisecond placements', () => {
   const history = [
     {...item, item_id:'m005', accepted_at:'2026-01-01T00:00:00.000200Z',removed_at:null},
-    {...item, accepted_at:'2026-01-01T00:00:00.000100Z',removed_at:'2026-01-01T00:00:00.000300Z'},
+    {...item, item_id:'m006', accepted_at:'2026-01-01T00:00:00.000100Z',removed_at:null},
   ];
-  const plan = replaySteps([], [{id:'m004'},{id:'m005'}],history);
-  assert.deepEqual(plan.steps.slice(0,3).map(e=>e.id),['m004','m005','m004']);
-  assert.deepEqual(plan.frame(2).outlines,['m004','m005']);
+  const plan = replaySteps([], [{id:'m005'},{id:'m006'}],history);
+  assert.deepEqual(plan.steps.slice(0,2).map(e=>e.id),['m006','m005']);
+  assert.deepEqual(plan.frame(2).outlines,['m006','m005']);
   assert.deepEqual(plan.frame(plan.steps.length).outlines,[]);
 });
 

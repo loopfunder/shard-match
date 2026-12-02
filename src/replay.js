@@ -1,20 +1,23 @@
 import { desk, readDesk } from './live.js';
 
+// A removed piece never appears in the replay: rows the desk marks removed are left out, and a
+// refill of the same slot arrives like any other placement.
+export function replayHistory(items) {
+  return items.filter(r => r && Number.isFinite(Date.parse(r.accepted_at)) && !Number.isFinite(Date.parse(r.removed_at)));
+}
+
 export function replaySteps(pieces, slots, items) {
   const ids = new Set(slots.map(s => s.id));
-  const history = items.filter(r => r && ids.has(r.item_id) && Number.isFinite(Date.parse(r.accepted_at)));
+  const history = replayHistory(items).filter(r => ids.has(r.item_id));
   const steps = [];
   const built = new Set(pieces.map(d => d.id));
-  const current = new Set(), former = new Set();
+  const current = new Set();
   for (const row of history) {
-    const id = row.item_id;
-    const old = Number.isFinite(Date.parse(row.removed_at));
-    (old ? former : current).add(id);
-    steps.push({id, row, date: row.accepted_at, old});
-    if (old) steps.push({id, row, date: row.removed_at, remove:true});
+    current.add(row.item_id);
+    steps.push({id: row.item_id, row, date: row.accepted_at});
   }
   for (const id of built) if (!current.has(id)) steps.push({id, row:{}, date:null});
-  const time = e => e.date ? Date.parse(e.date) : former.has(e.id) ? Infinity : -Infinity;
+  const time = e => e.date ? Date.parse(e.date) : -Infinity;
   // Desk timestamps may carry microseconds beyond Date.parse's milliseconds.
   const fraction = step => (step.date?.match(/\.(\d+)/)?.[1] ?? '').padEnd(9, '0');
   steps.sort((a, b) => time(a) - time(b) || fraction(a).localeCompare(fraction(b)) || a.id.localeCompare(b.id));
@@ -28,14 +31,10 @@ export function replaySteps(pieces, slots, items) {
     steps, duration: Math.min(40000, steps.length * 250),
     frame(position) {
       const active = new Map();
-      for (const step of steps.slice(0, position)) {
-        if (step.present) continue;
-        if (!step.remove) active.set(step.id, step);
-        else if (active.get(step.id)?.row === step.row) active.delete(step.id);
-      }
+      for (const step of steps.slice(0, position)) if (!step.present) active.set(step.id, step);
       const end = position === steps.length;
-      const visible = end ? pieces : pieces.filter(d => active.has(d.id) && !active.get(d.id).old);
-      const outlines = end ? [] : [...active.values()].filter(s => s.old || !built.has(s.id)).map(s => s.id);
+      const visible = end ? pieces : pieces.filter(d => active.has(d.id));
+      const outlines = end ? [] : [...active.keys()].filter(id => !built.has(id));
       return {pieces:visible, outlines, end, count:visible.length + outlines.length, step:steps[position - 1]};
     },
   };
@@ -60,7 +59,7 @@ export function playback({world, draw, mode, reduced}) {
       f.count = f.pieces.length;
     }
     const date = step?.date ? format.format(Date.parse(step.date)) + ' UTC' : n ? 'Date unrecorded' : 'Before the first placement';
-    const label = step && !step.present ? step.id + (step.remove ? ' removed' : ' placed') : '';
+    const label = step && !step.present ? step.id + ' placed' : '';
     const text = [date, f.count + (f.count === 1 ? ' plate' : ' plates'), label, f.end && 'Present day'].filter(Boolean).join(' · ');
     get('replay-status').textContent = text;
     bar.setAttribute('aria-valuetext', text);

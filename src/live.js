@@ -75,6 +75,12 @@ export class LiveArchive {
     this.cursor = page.cursor;
   }
   pieces() { return this.index.pieces.filter(d => !this.removed.has(d.id)); }
+  // The public feed lists arrivals only. A removed piece leaves it with no removal line, and a
+  // refill of its slot arrives like any other placement.
+  arrivals(limit = 4) {
+    return this.pieces().map(p => ({p, at: this.accepted.get(p.id)?.at ?? this.observed.get(p.id)}))
+      .filter(r => r.at).sort((a, b) => new Date(b.at) - new Date(a.at)).slice(0, limit);
+  }
   marker(id) { return this.live.get(id) ?? this.accepted.get(id); }
 }
 

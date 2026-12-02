@@ -871,3 +871,17 @@ button:disabled {
 #app[data-replaying=true] .plate-card .round { display: none; }
 .activity input[type=range] { accent-color: var(--ink); }
 .activity button.quiet { background: transparent; border: 0; padding: 4px 0; }
+#archive-count {
+  white-space: normal;
+  text-align: right;
+  max-width: 34ch;
+}
+@media (max-width: 640px) {
+  #cabinet .section-head {
+    flex-wrap: wrap;
+  }
+  #archive-count {
+    text-align: left;
+    max-width: none;
+  }
+}

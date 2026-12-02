@@ -1,5 +1,6 @@
 import { LiveArchive, claimUrl, desk as endpoint, poll, readDesk, relative, stateLabel } from './live.js';
 import { playback } from './replay.js';
+import { archiveCounts, countLine } from './counts.js';
 import { presence } from './presence.js';
 import {
   frame,
@@ -42,6 +43,7 @@ const archive = new LiveArchive();
 const briefs = new Map();
 const tools = document.getElementById('world-tools');
 const parking = document.getElementById('world-parking');
+let deskBoard = null, boardSeq = null;
 let replayFrame, replaying = false, player, peers, focusedSlot, recentPeers = [], deskOnline = false;
 let index,
   version = 0,
@@ -250,7 +252,9 @@ function showSlots(tier) {
   const focusedId = focus?.closest('details.slot')?.dataset.plate;
   const focusClass = focus?.matches('.btn') ? '.btn' : focus?.matches('.quiet') ? '.quiet' : 'summary';
   const filtered = available().filter((i) => !tier || i.detail.tier === tier);
-  app.querySelector('#slot-count').textContent = filtered.filter(i => !archive.marker(i.item_id)).length + ' open';
+  // With every tier shown, the open number is the desk's own; it matches the count line.
+  const openCount = !tier && deskBoard ? archiveCounts(index, archive.pieces(), deskBoard).open : null;
+  app.querySelector('#slot-count').textContent = (openCount ?? filtered.filter(i => !archive.marker(i.item_id)).length) + ' open';
   app.querySelector('#slots').innerHTML =
     filtered
       .map(
@@ -273,7 +277,7 @@ async function landing(v, anchor) {
   if (v !== version) return;
   parking.append(tools);
   app.innerHTML = `<section class="hero" data-featured="${p?.id ?? ''}"><div class="wrap hero-grid"><div class="hero-copy"><div class="over">The restoration archive</div><h1>An archive<br>in <em>fragments.</em></h1><p>Explore fractured maps, mosaics and botanical plates. Fit the surviving shards together and trace the seams that hold each restoration.</p><div class="actions">${p ? '<a class="btn primary" href="#' + p.id + '">Inspect the plate <span>↗</span></a>' : ''}<a class="quiet" href="#cabinet">Browse cabinet ↓</a></div></div>${p ? benchHtml() : '<p>The trays are ready for their first restoration.</p>'}</div></section>
-  <section id="cabinet" class="catalogue wrap"><div class="section-head"><div><div class="over">Permanent collection</div><h2>The plate cabinet</h2></div><span class="section-count">${String(pieces.length).padStart(2, '0')} restorations</span></div><div class="cabinet-grid">${pieces.map(card).join('')}</div></section>
+  <section id="cabinet" class="catalogue wrap"><div class="section-head"><div><div class="over">Permanent collection</div><h2>The plate cabinet</h2></div><span class="section-count" id="archive-count">${safe(countLine(archiveCounts(index, pieces, deskBoard)))}</span></div><div class="cabinet-grid">${pieces.map(card).join('')}</div></section>
   <section class="surveys" id="surveys"><div class="wrap"><div class="section-head"><div><div class="over">Contributor desk</div><h2>Open plate slots</h2></div><div class="slot-nav"><span class="section-count" id="slot-count"></span><select class="filter" aria-label="Filter slot tier"><option value="">All tiers</option><option value="starter">Starter</option><option value="standard">Standard</option><option value="showcase">Showcase</option></select></div></div><div id="slots"></div><div class="actions"><a class="btn" href="${desk}">Add a piece with your own agent ↗</a></div></div></section>`;
   app.querySelector('#cabinet').before(tools);
   if (p) active = mountBench(p, board, false);
@@ -405,10 +409,7 @@ function activityStrip() {
     const row = archive.marker(slot.item_id);
     if (row) lines.push(slot.title + ' · ' + stateLabel(row) + ' · ' + relative(row.since ?? row.at));
   }
-  const arrivals = archive.pieces().map(p => ({
-    p, at: archive.accepted.get(p.id)?.at ?? archive.observed.get(p.id)
-  })).filter(r => r.at).sort((a,b) => new Date(b.at)-new Date(a.at)).slice(0,4);
-  for (const {p, at} of arrivals) lines.push(p.title + ' · Placed by ' + p.author + ' · ' + relative(at));
+  for (const {p, at} of archive.arrivals(4)) lines.push(p.title + ' · Placed by ' + p.author + ' · ' + relative(at));
   if (!lines.length) lines.push(deskOnline ? 'No restorations in progress.' : 'Showing the published collection.');
   const list = get('activity-list');
   const key = JSON.stringify(lines);
@@ -453,7 +454,7 @@ function paintArchive() {
     for (const id of outlines) {
       const ghost = document.createElement('article');
       ghost.className = 'historical-plate'; ghost.dataset.outline = id;
-      ghost.textContent = (briefs.get(id)?.title ?? id.toUpperCase()) + ' · Historical placement';
+      ghost.textContent = (briefs.get(id)?.title ?? id.toUpperCase()) + ' · Placed, awaiting publication';
       grid.append(ghost);
     }
     for (const tile of grid.querySelectorAll('[data-plate]')) {
@@ -462,9 +463,13 @@ function paintArchive() {
     }
     if (focus) grid.querySelector('[data-plate="'+focus+'"]')?.focus({preventScroll:true});
     grid.dataset.painted = 'yes'; cabinetKey = nextKey;
-    app.querySelector('#cabinet .section-count').textContent = (pieces.length+outlines.length) + ' restorations';
     paintVisitors();
   }
+  const countText = replaying
+    ? (pieces.length+outlines.length) + ((pieces.length+outlines.length) === 1 ? ' restoration' : ' restorations') + ' at this point'
+    : countLine(archiveCounts(index, pieces, deskBoard));
+  const counter = app.querySelector('#cabinet .section-count');
+  if (counter.textContent !== countText) counter.textContent = countText;
   app.dataset.replaying = String(replaying);
   app.querySelector('.hero').hidden = replaying;
   app.querySelector('.surveys').hidden = replaying;
@@ -473,7 +478,7 @@ function paintArchive() {
   if (replaying) return;
   void updateFeatured(pieces[0]).catch(() => {});
   activityStrip();
-  const nextSlots = JSON.stringify(available().map(i => [i,archive.marker(i.item_id)]));
+  const nextSlots = JSON.stringify([available().map(i => [i,archive.marker(i.item_id)]), deskBoard?.counters ?? null]);
   if (nextSlots !== slotKey) { showSlots(app.querySelector('.filter').value); slotKey = nextSlots; }
 }
 function updateView() {
@@ -496,7 +501,14 @@ const readActivity = poll(async (signal,cancelled) => {
   if (archive.cursor !== null) url.searchParams.set('since',archive.cursor);
   const data = await readDesk(url,signal);
   if (cancelled.aborted) return;
-  archive.activity(data); deskOnline = true; updateView();
+  archive.activity(data); deskOnline = true;
+  if (archive.seq !== boardSeq) {
+    // Counts come from the desk's public board; re-read it only when the activity moved.
+    const board = await readDesk(endpoint('board'), signal).catch(() => null);
+    if (cancelled.aborted) return;
+    if (board) { deskBoard = board; boardSeq = archive.seq; }
+  }
+  updateView();
 }, () => { deskOnline = false; archive.live.clear(); updateView(); });
 let wantVisitors = !reduced.matches;
 function visibility() {
